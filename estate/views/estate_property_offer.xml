@@ -1,0 +1,55 @@
+<odoo>
+    <record id="estate_property_offer_form" model="ir.ui.view">
+        <field name="name">estate.property.offer.form</field>
+        <field name="model">estate.property.offer</field>
+        <field name="arch" type="xml">
+            <form string="Estate Property Offer">
+                <sheet>
+                    <group>
+                        <h1 style='font-size: 30px; font-weight: bold;'>
+                            <field name='price' />
+                        </h1>
+                        <div style='display:flex; align-items:center; gap:10px;'>
+                            <p style='flex:0.5;font-weight:bold;'>Partner</p>
+                            <field name="partner_id" style='flex:1' />
+                        </div>
+                        <div style='display:flex; align-items:center; gap:10px;'>
+                            <p style='flex:0.5;font-weight:bold;'>Status</p>
+                            <field name="status" style='flex:1' />
+                        </div>
+
+                        <div style='display:flex; align-items:center; gap:10px;'>
+                            <p style='flex:0.5;font-weight:bold;'>Property</p>
+                            <field name="property_id" style='flex:1' />
+                        </div>
+                        <div style='display:flex; align-items:center; gap:10px;'>
+                            <p style='flex:0.5;font-weight:bold;'>Dias</p>
+                            <field name="validity" style='flex:1' />
+                        </div>
+                        <div style='display:flex; align-items:center; gap:10px;'>
+                            <p style='flex:0.5;font-weight:bold;'>Fecha limite</p>
+                            <field name="date_deadline" style='flex:1' />
+                        </div>
+                    </group>
+                </sheet>
+            </form>
+        </field>
+    </record>
+
+    <record id="estate_property_offer_list" model="ir.ui.view">
+        <field name="name">estate.property.offer.list</field>
+        <field name="model">estate.property.offer</field>
+        <field name="arch" type="xml">
+            <list string="Estate Property Offer">
+                <field name="partner_id" string="Partner" />
+                <field name="price" string="Price" />
+
+                <button name="handler_accepted" type="object" icon="fa-check" />
+                <button name="handler_refused" type="object" icon="fa-remove" />
+
+
+                <field name="status" string="Status" />
+            </list>
+        </field>
+    </record>
+</odoo>
