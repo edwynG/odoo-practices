@@ -10,15 +10,26 @@
                     </h1>
                     <field name='property_ids'>
                         <list>
-                            <field name='name' string='Title'/>
-                            <field name='expected_price' string='Expected price'/>
-                            <field name='state' string='State'/>
+                            <field name='name' string='Title' />
+                            <field name='expected_price' string='Expected price' />
+                            <field name='state' string='State' />
                         </list>
                     </field>
                 </sheet>
             </form>
         </field>
-        <field name="priority" eval="16"/>
+    </record>
+
+    <record id='estate_property_type_list' model='ir.ui.view'>
+        <field name='name'>estate.property.type.list</field>
+        <field name='model'>estate.property.type</field>
+        <field name='arch' type='xml'>
+            <list string='Estate Property Types'>
+                <field name="sequence" widget="handle" />
+                <field name='name' string='Name' />
+            </list>
+        </field>
+
     </record>
 
     <record id='estate_property_type_action' model='ir.actions.act_window'>

@@ -10,7 +10,7 @@ class EstatePropertyOffer(models.Model):
     _sql_constraints = [
         ("positive_price", "CHECK(price > 0)", "The offer price must be positive."),
     ]
-    
+
     price = fields.Float(string="Offer Price")
     status = fields.Selection(
         selection=[
