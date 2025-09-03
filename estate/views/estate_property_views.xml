@@ -36,6 +36,8 @@
                 <header >
                     <button name="handler_sold" string="Sold" type="object" />
                     <button name="handler_cancel" string="Cancel" type="object" />
+                    <field name="state" string="State" widget="statusbar" />
+
                 </header>
                 <sheet>
                     <div style='margin-bottom:25px'>
@@ -46,7 +48,6 @@
                     </div>
                     <div style="display:flex;">
                         <group style="flex: 1;">
-                            <field name="state" string="State" />
                             <field name="property_type_id" />
                             <field name="postcode" />
                             <field name="date_availability" />
