@@ -8,6 +8,13 @@
                     <h1 style='font-size: 30px; font-weight: bold;'>
                         <field name='name' />
                     </h1>
+                    <field name='property_ids'>
+                        <list>
+                            <field name='name' string='Title'/>
+                            <field name='expected_price' string='Expected price'/>
+                            <field name='state' string='State'/>
+                        </list>
+                    </field>
                 </sheet>
             </form>
         </field>
