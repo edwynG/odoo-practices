@@ -8,6 +8,7 @@ class EstateProperty(models.Model):
         ('expected_price_positive', 'CHECK(expected_price > 0)', 'The expected price must be positive.'),
         ('selling_price_positive', 'CHECK(selling_price >= 0)', 'The selling price must be positive or zero.'),
     ]
+    _order = 'id desc'
     # New field for property type
     property_type_id = fields.Many2one("estate.property.type")
     sales_man_id = fields.Many2one("res.users", string="Salesman", default=lambda self: self.env.user)
