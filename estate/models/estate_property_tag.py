@@ -9,4 +9,4 @@ class EstatePropertyTag(models.Model):
     ]
     _order = "name asc"
     name = fields.Char(string="Tag Name", required=True)
-    # color = fields.Integer(string='Color Index')  # Optional field for color coding
+    color = fields.Integer(string='Color Index')  # Optional field for color coding

@@ -33,22 +33,27 @@
         <field name="arch" type="xml">
 
             <form string="Estate Property">
-                <header >
-                    <button name="handler_sold" string="Sold" type="object" />
-                    <button name="handler_cancel" string="Cancel" type="object" />
+                <header>
+                    <group invisible='state in ["new","cancelled", "sold"]'>
+                        <button name="handler_sold" string="Sold" type="object"
+                        />
+                        <button name="handler_cancel" string="Cancel" type="object"
+                        />
+                    </group>
                     <field name="state" string="State" widget="statusbar" />
-
                 </header>
                 <sheet>
                     <div style='margin-bottom:25px'>
                         <h1 style="font-size: 30px; font-weight: bold;">
                             <field name="name" string="Title" />
                         </h1>
-                        <field name="tag_id" widget="many2many_tags" />
+                        <field name="tag_id" widget="many2many_tags"
+                            options="{'color_field': 'color'}" />
                     </div>
                     <div style="display:flex;">
                         <group style="flex: 1;">
-                            <field name="property_type_id" />
+                            <field name="property_type_id"
+                                options="{'no_create': True, 'no_open': True}" />
                             <field name="postcode" />
                             <field name="date_availability" />
                         </group>
@@ -67,14 +72,17 @@
                                 <field name="facades" string="Facedes" />
                                 <field name="garage" string="Garage" />
                                 <field name="garden" string="Garden" />
-                                <field name="garden_area" string="Garden Area" />
-                                <field name="garden_orientation" string="Garden Orientation" />
+                                <field name="garden_area" string="Garden Area"
+                                    invisible='not garden' />
+                                <field name="garden_orientation" string="Garden Orientation"
+                                    invisible='not garden' />
                                 <field name="total_area" />
                             </group>
                         </page>
                         <page string="Offers">
                             <group>
-                                <field name="offer_ids" string="" />
+                                <field name="offer_ids" string=""
+                                    readonly='state in ["offer_accepted","cancelled", "sold"]' />
                             </group>
 
                         </page>
@@ -97,7 +105,7 @@
         <field name="name">estate.property.list</field>
         <field name="model">estate.property</field>
         <field name="arch" type="xml">
-            <list string="Estate Properties">
+            <list string="Estate Properties"  decoration-success="offer_ids" decoration-bf="state=='offer_accepted'" decoration-muted="state =='sold'" >
                 <field name="name" string="Title" width="150" />
                 <field name="property_type_id" string="Type" width="150" />
                 <field name="postcode" string="Postcode" width="100" />

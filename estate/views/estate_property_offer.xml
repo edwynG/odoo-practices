@@ -40,15 +40,14 @@
         <field name="name">estate.property.offer.list</field>
         <field name="model">estate.property.offer</field>
         <field name="arch" type="xml">
-            <list string="Estate Property Offer">
+            <list string="Estate Property Offer"  editable="bottom" decoration-success="status=='accepted'" decoration-danger="status=='refused'" >
                 <field name="partner_id" string="Partner" />
                 <field name="price" string="Price" />
 
-                <button name="handler_accepted" type="object" icon="fa-check" />
-                <button name="handler_refused" type="object" icon="fa-remove" />
-
-
-                <field name="status" string="Status" />
+                <button name="handler_accepted" type="object" icon="fa-check"
+                    invisible='status != "pending"' />
+                <button name="handler_refused" type="object" icon="fa-remove"
+                    invisible='status != "pending"' />
             </list>
         </field>
     </record>
